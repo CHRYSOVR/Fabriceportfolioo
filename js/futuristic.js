@@ -1,7 +1,6 @@
 /**
  * JAVASCRIPT FUTURISTE — PORTFOLIO CHRYS SANNE-TIA
- * Effets : Particules Canvas, Terminal Interactif, Filtres, Audio Synth, HUD Live
- * Inspiré par l'efficience et le pragmatisme PHP de Rasmus Lerdorf
+ * Effets : Particules Canvas, Terminal Interactif, Filtres, Audio Synth, HUD Live, Spotlight & Scroll Reveal
  */
 
 // ── 1. GESTION DU SON SCI-FI SYNTHÉTISÉ (Web Audio API, zéro fichier externe) ──
@@ -30,8 +29,9 @@ class CyberAudio {
   updateToggleUI() {
     const btn = document.getElementById('sound-toggle-btn');
     if (btn) {
-      btn.innerHTML = this.enabled ? '&#128266; SFX ON' : '&#128263; SFX OFF';
+      btn.textContent = this.enabled ? 'SFX ON' : 'SFX OFF';
       btn.style.borderColor = this.enabled ? 'var(--cyan)' : 'var(--border-subtle)';
+      btn.style.color = this.enabled ? 'var(--green)' : 'var(--cyan)';
     }
   }
 
@@ -75,13 +75,15 @@ const cyberAudio = new CyberAudio();
 (function initCanvas() {
   const canvas = document.getElementById('cyber-canvas');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let width, height;
-  let particles = [];
-  const particleCount = 65;
-  const maxDistance = 140;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  let mouse = { x: null, y: null, radius: 150 };
+  const ctx = canvas.getContext('2d');
+  let width;
+  let height;
+  const particles = [];
+  const particleCount = 60;
+  const maxDistance = 140;
+  const mouse = { x: null, y: null, radius: 140 };
 
   function resize() {
     width = canvas.width = window.innerWidth;
@@ -104,11 +106,11 @@ const cyberAudio = new CyberAudio();
     constructor() {
       this.x = Math.random() * width;
       this.y = Math.random() * height;
-      this.vx = (Math.random() - 0.5) * 0.8;
-      this.vy = (Math.random() - 0.5) * 0.8;
-      this.radius = Math.random() * 2 + 1;
+      this.vx = (Math.random() - 0.5) * 0.7;
+      this.vy = (Math.random() - 0.5) * 0.7;
+      this.radius = Math.random() * 1.8 + 0.9;
       this.color = Math.random() > 0.4 ? 'rgba(0, 243, 255, ' : 'rgba(188, 19, 254, ';
-      this.alpha = Math.random() * 0.6 + 0.2;
+      this.alpha = Math.random() * 0.55 + 0.2;
     }
 
     update() {
@@ -118,15 +120,14 @@ const cyberAudio = new CyberAudio();
       if (this.x < 0 || this.x > width) this.vx *= -1;
       if (this.y < 0 || this.y > height) this.vy *= -1;
 
-      // Interaction souris
       if (mouse.x !== null) {
         const dx = mouse.x - this.x;
         const dy = mouse.y - this.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < mouse.radius) {
+        if (dist > 0 && dist < mouse.radius) {
           const force = (mouse.radius - dist) / mouse.radius;
-          this.x -= (dx / dist) * force * 3;
-          this.y -= (dy / dist) * force * 3;
+          this.x -= (dx / dist) * force * 2.5;
+          this.y -= (dy / dist) * force * 2.5;
         }
       }
     }
@@ -162,7 +163,7 @@ const cyberAudio = new CyberAudio();
           ctx.beginPath();
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(particles[j].x, particles[j].y);
-          const opacity = (1 - dist / maxDistance) * 0.25;
+          const opacity = (1 - dist / maxDistance) * 0.22;
           ctx.strokeStyle = `rgba(0, 243, 255, ${opacity})`;
           ctx.lineWidth = 1;
           ctx.stroke();
@@ -213,14 +214,12 @@ function goToSlide(index) {
   showSlide(index);
 }
 
-// Auto défilement toutes les 8 secondes
 let carouselTimer = setInterval(() => {
   if (slides.length > 1) {
     showSlide(currentSlide + 1);
   }
 }, 8000);
 
-// Pause auto-rotation on hover
 const carouselTrack = document.querySelector('.rec-carousel');
 if (carouselTrack) {
   carouselTrack.addEventListener('mouseenter', () => clearInterval(carouselTimer));
@@ -233,57 +232,74 @@ if (carouselTrack) {
 function filterProjects(category) {
   cyberAudio.playClick();
   const buttons = document.querySelectorAll('.filter-btn');
-  buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === category));
+  buttons.forEach((btn) => btn.classList.toggle('active', btn.dataset.filter === category));
 
   const cards = document.querySelectorAll('.project-card');
-  cards.forEach(card => {
+  cards.forEach((card) => {
     const tech = (card.dataset.tech || '').toLowerCase();
-    if (category === 'all') {
-      card.style.display = 'flex';
-      setTimeout(() => card.style.opacity = '1', 50);
-    } else if (tech.includes(category.toLowerCase())) {
-      card.style.display = 'flex';
-      setTimeout(() => card.style.opacity = '1', 50);
-    } else {
-      card.style.opacity = '0';
-      setTimeout(() => card.style.display = 'none', 300);
-    }
+    const matches = category === 'all' || tech.includes(category.toLowerCase());
+    card.classList.toggle('is-hidden', !matches);
   });
 }
 
-// ── 6. NAVIGATION & RETOUR EN HAUT ─────────────────────────────────────────────
+// ── 6. NAVIGATION, MENU MOBILE, SCROLL PROGRESS & RETOUR EN HAUT ─────────────
 const backToTopBtn = document.getElementById('backToTopBtn');
 const mainNav = document.getElementById('main-nav');
-const sections = document.querySelectorAll('section');
+const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav-link');
+const navMenu = document.getElementById('nav-menu');
+const navToggle = document.querySelector('.nav-toggle');
+const scrollProgress = document.getElementById('scroll-progress');
+
+function toggleMobileMenu() {
+  if (!navMenu || !navToggle) return;
+  const willOpen = !navMenu.classList.contains('open');
+  navMenu.classList.toggle('open', willOpen);
+  navToggle.classList.toggle('open', willOpen);
+  navToggle.setAttribute('aria-expanded', String(willOpen));
+}
+
+if (navToggle) {
+  navToggle.addEventListener('click', toggleMobileMenu);
+}
+
+navLinks.forEach((link) => {
+  link.addEventListener('click', () => {
+    if (navMenu && navMenu.classList.contains('open')) {
+      toggleMobileMenu();
+    }
+  });
+});
 
 window.addEventListener('scroll', () => {
   const scrollY = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
 
-  // Header background on scroll
+  if (scrollProgress && docHeight > 0) {
+    scrollProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / docHeight))})`;
+  }
+
   if (mainNav) {
     mainNav.classList.toggle('scrolled', scrollY > 60);
   }
 
-  // Back to top visibility
   if (backToTopBtn) {
     backToTopBtn.classList.toggle('show', scrollY > 400);
   }
 
-  // Active section spy
   let currentSection = '';
-  sections.forEach(sec => {
-    const top = sec.offsetTop - 140;
+  sections.forEach((sec) => {
+    const top = sec.offsetTop - 150;
     const height = sec.offsetHeight;
     if (scrollY >= top && scrollY < top + height) {
       currentSection = '#' + sec.getAttribute('id');
     }
   });
 
-  navLinks.forEach(link => {
+  navLinks.forEach((link) => {
     link.classList.toggle('active', link.getAttribute('href') === currentSection);
   });
-});
+}, { passive: true });
 
 if (backToTopBtn) {
   backToTopBtn.addEventListener('click', (e) => {
@@ -313,17 +329,16 @@ function closeTerminal() {
   terminalModal.classList.remove('open');
 }
 
-// Raccourci clavier (Ctrl + K ou Tilde ~)
 window.addEventListener('keydown', (e) => {
   if ((e.ctrlKey && e.key.toLowerCase() === 'k') || e.key === '`') {
     e.preventDefault();
-    if (terminalModal.classList.contains('open')) {
+    if (terminalModal && terminalModal.classList.contains('open')) {
       closeTerminal();
     } else {
       openTerminal();
     }
   }
-  if (e.key === 'Escape' && terminalModal.classList.contains('open')) {
+  if (e.key === 'Escape' && terminalModal && terminalModal.classList.contains('open')) {
     closeTerminal();
   }
 });
@@ -334,9 +349,8 @@ const terminalCommands = {
   <span style="color:var(--green)">about</span>        : Présentation de Chrys Sanne-Tia
   <span style="color:var(--green)">skills</span>       : Arsenal technique (PHP, Laravel, React, etc.)
   <span style="color:var(--green)">projects</span>     : Liste des réalisations web
-  <span style="color:var(--green)">lerdorf</span>      : La philosophie PHP selon Rasmus Lerdorf
   <span style="color:var(--green)">cv</span>           : Télécharger le CV officiel PDF
-  <span style="color:var(--green)">contact</span>      : Coordonnées & réseaux
+  <span style="color:var(--green)">contact</span>      : Coordonnées &amp; réseaux
   <span style="color:var(--green)">matrix</span>       : Mode hacker matrix phosphore
   <span style="color:var(--green)">clear</span>        : Effacer le terminal
   <span style="color:var(--green)">exit</span>         : Fermer le terminal
@@ -346,30 +360,23 @@ const terminalCommands = {
   <strong>Chrys Sanne-Tia</strong> — Développeur Web Full-Stack<br>
   Basé en Côte d'Ivoire.<br>
   Titulaire d'une Licence Professionnelle en Génie Logiciel et d'un BTS IDA.<br>
-  Passionné par l'architecture logicielle, le PHP moderne, la robustesse et les performances serveur sans surcharge inutile.
+  Passionné par l'architecture logicielle, le PHP moderne, React et les applications web performantes.
 </div>`,
   skills: () => `
 <div style="color:#fff;">
   <strong style="color:var(--cyan)">FRONT-END :</strong> HTML5, CSS3, JavaScript, Bootstrap, React JS<br>
   <strong style="color:var(--purple)">BACK-END :</strong> PHP 8+, Laravel, MySQL, Architecture MVC, API REST<br>
-  <strong style="color:var(--green)">OUTILS :</strong> Git, GitHub, WordPress, Drupal, Docker, Linux CLI
+  <strong style="color:var(--green)">OUTILS :</strong> Git, GitHub, WordPress, Drupal, Linux CLI
 </div>`,
   projects: () => `
 <div style="color:#fff;">
-  1. <strong style="color:var(--cyan)">Hébergeur d'Images</strong> (PHP / MySQL / CSS)<br>
-  2. <strong style="color:var(--cyan)">CV en Ligne Interactif</strong> (HTML5 / Bootstrap 4 / CSS3)<br>
-  3. <strong style="color:var(--cyan)">Raccourcisseur d'URL Express</strong> (PHP / MySQL / CSS3)<br>
-  4. <strong style="color:var(--cyan)">Gestion Salle de GYM</strong> (PHP / MySQL / Bootstrap)<br>
-  5. <strong style="color:var(--cyan)">Espace Membre Façon Netflix</strong> (PHP / MySQL)<br>
-  <em>Tapez ou cliquez pour accéder directement via le menu Projets.</em>
-</div>`,
-  lerdorf: () => `
-<div style="color:var(--cyan); border-left: 2px solid var(--cyan); padding-left:10px;">
-  <strong>PHILOSOPHIE RASMUS LERDORF (Créateur de PHP) :</strong><br>
-  <em>"PHP a été conçu comme une boîte à outils pratique (Personal Home Page Tools) : résoudre les problèmes rapidement, simplement et sans complexité superflue."</em><br><br>
-  ⚡ Performance brute sans compilation lourde<br>
-  ⚡ Zéro dépendance artificielle (Pure Web Engine)<br>
-  ⚡ Stabilité et résilience sur le long terme
+  1. <strong style="color:var(--cyan)">Hébergeur d'Images</strong> (PHP / MySQL / CSS3)<br>
+  2. <strong style="color:var(--cyan)">CV en Ligne Interactif</strong> (HTML5 / CSS3 / JS)<br>
+  3. <strong style="color:var(--cyan)">Raccourcisseur d'URL Express</strong> (PHP / MySQL / MVC)<br>
+  4. <strong style="color:var(--cyan)">Gestion Salle de GYM</strong> (PHP / MySQL / Bootstrap 5)<br>
+  5. <strong style="color:var(--cyan)">Espace Membre Classique</strong> (PHP / MySQL / Sessions)<br>
+  6. <strong style="color:var(--cyan)">Espace Membre Façon Netflix</strong> (PHP / MySQL)<br>
+  <em>Utilisez le menu Projets pour explorer et filtrer les dépôts GitHub.</em>
 </div>`,
   cv: () => {
     window.open('Docs/Cv New ST 2026 .pdf', '_blank');
@@ -377,10 +384,10 @@ const terminalCommands = {
   },
   contact: () => `
 <div style="color:#fff;">
-  📧 Email    : <a href="mailto:sannetia2003@example.com" style="color:var(--cyan)">sannetia2003@example.com</a><br>
-  🐙 GitHub   : <a href="https://github.com/CHRYSOVR" target="_blank" style="color:var(--cyan)">github.com/CHRYSOVR</a><br>
-  💼 LinkedIn : <a href="https://www.linkedin.com/in/aim%C3%A9-chrys-fabrice-s-b7249a1a9/" target="_blank" style="color:var(--cyan)">Aimé Chrys Fabrice Sanne-Tia</a><br>
-  💬 WhatsApp : <a href="https://Wa.me/+22597965200/" target="_blank" style="color:var(--cyan)">+225 97965200</a>
+  Email    : <a href="mailto:sannetia2003@example.com" style="color:var(--cyan)">sannetia2003@example.com</a><br>
+  GitHub   : <a href="https://github.com/CHRYSOVR" target="_blank" style="color:var(--cyan)">github.com/CHRYSOVR</a><br>
+  LinkedIn : <a href="https://www.linkedin.com/in/aim%C3%A9-chrys-fabrice-s-b7249a1a9/" target="_blank" style="color:var(--cyan)">Aimé Chrys Fabrice Sanne-Tia</a><br>
+  WhatsApp : <a href="https://Wa.me/+22597965200/" target="_blank" style="color:var(--cyan)">+225 97965200</a>
 </div>`,
   matrix: () => {
     document.body.classList.toggle('matrix-mode');
@@ -427,13 +434,40 @@ if (terminalInput) {
 }
 
 function escapeHtml(str) {
-  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-// Initialisation globale des effets sonores sur boutons interactifs
+// ── 8. SCROLL REVEAL, SPOTLIGHT & EFFETS SONORES ───────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('a, button, .skill-chip, .project-card').forEach(el => {
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if (revealEls.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-revealed'));
+  }
+
+  // Spotlight curseur sur cartes
+  document.querySelectorAll('.spotlight-surface').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // Effets sonores discrets au survol
+  document.querySelectorAll('a, button, .skill-chip, .project-card').forEach((el) => {
     el.addEventListener('mouseenter', () => cyberAudio.playBeep(980, 'sine', 0.02, 0.02));
   });
 });
-

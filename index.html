@@ -3,1126 +3,574 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio de Chrys Sanne-Tia — Développeur Web Full-Stack (PHP, Laravel, React, MySQL) basé en Côte d'Ivoire." />
+  <meta name="description" content="Portfolio de Chrys Sanne-Tia — Développeur Web Full-Stack PHP / Laravel / React / MySQL." />
   <meta name="author" content="Chrys Sanne-Tia" />
 
-  <!-- Open Graph -->
+  <!-- Open Graph / Réseaux Sociaux -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ton-portfolio.vercel.app/" />
   <meta property="og:title" content="Chrys Sanne-Tia | Développeur Web Full-Stack" />
-  <meta property="og:description" content="Découvrez mes projets web, mon parcours et mes compétences en développement Full-Stack." />
+  <meta property="og:description" content="Découvre mon portfolio, mes projets web et mes compétences en développement Full-Stack." />
   <meta property="og:image" content="https://ton-portfolio.vercel.app/images/Tof.jpeg" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://ton-portfolio.vercel.app/" />
   <meta name="twitter:title" content="Chrys Sanne-Tia | Développeur Web Full-Stack" />
-  <meta name="twitter:description" content="Découvrez mes projets web, mon parcours et mes compétences en développement Full-Stack." />
+  <meta name="twitter:description" content="Découvre mon portfolio, mes projets web et mes compétences en développement Full-Stack." />
+  <meta name="twitter:image" content="https://ton-portfolio.vercel.app/images/Tof.jpeg" />
 
-  <title>Chrys Sanne-Tia | Développeur Web Full-Stack</title>
+  <title>Chrys Sanne-Tia | Portfolio Futuriste</title>
 
-  <!-- Google Fonts : Syne (Display), Plus Jakarta Sans (Body), JetBrains Mono (Tech) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Syne', 'system-ui', 'sans-serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            gold: {
-              300: '#F2C97D',
-              400: '#E5AC4E',
-              500: '#D49635',
-              600: '#B57A1F',
-            },
-          },
-        },
-      },
-    };
-  </script>
-
-  <link rel="stylesheet" href="css/portfolio.css" />
+  <!-- CSS Futuriste Optimisé -->
+  <link rel="stylesheet" href="css/futuristic.css" />
 </head>
-<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-gold-500/30 selection:text-gold-300">
+<body>
 
   <!-- Barre de progression de lecture -->
-  <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[2px] bg-gold-500 z-50"></div>
+  <div id="scroll-progress"></div>
 
-  <!-- NAVIGATION PRINCIPALE OBSIDIENNE -->
-  <header class="sticky top-0 z-40 bg-zinc-950/80 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex items-center justify-between h-16">
+  <!-- Fond de particules constellation animé -->
+  <canvas id="cyber-canvas"></canvas>
+  <div class="scanlines"></div>
 
-        <!-- Monogramme -->
-        <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
-          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gold-500 text-zinc-950 font-display text-sm font-extrabold tracking-tight transition-transform duration-200 group-hover:scale-105 group-hover:bg-gold-400">
-            CS
-          </span>
-          <div class="leading-tight">
-            <span class="block text-sm font-semibold text-white tracking-tight">Chrys Sanne-Tia</span>
-            <span class="block text-[11px] font-mono text-zinc-400">FULL-STACK DEV</span>
-          </div>
-        </a>
-
-        <!-- Menu Desktop -->
-        <nav class="hidden md:flex items-center gap-1" aria-label="Navigation principale">
-          <a href="#hero" data-nav-link="hero" class="px-3.5 py-2 rounded-lg text-sm font-medium text-gold-400 bg-white/10 transition-colors hover:text-gold-400">
-            Accueil
-          </a>
-          <a href="#skills" data-nav-link="skills" class="px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 transition-colors hover:text-gold-400 hover:bg-white/5">
-            Compétences
-          </a>
-
-          <!-- Dropdown dynamique : Parcours -->
-          <div class="relative" data-dropdown>
-            <button
-              type="button"
-              data-dropdown-trigger
-              data-nav-link="experience,education"
-              aria-expanded="false"
-              aria-haspopup="true"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 transition-colors hover:text-gold-400 hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
-            >
-              <span>Parcours</span>
-              <svg data-dropdown-chevron class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-
-            <div data-dropdown-panel class="menu-panel absolute left-0 mt-2.5 w-72 rounded-2xl bg-zinc-900 border border-white/15 shadow-2xl p-2" role="menu">
-              <a href="#experience" class="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 transition-colors group" role="menuitem">
-                <span class="mt-0.5 w-8 h-8 rounded-lg bg-gold-500/15 text-gold-400 inline-flex items-center justify-center shrink-0 group-hover:bg-gold-500 group-hover:text-zinc-950 transition-colors">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7h-4V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM10 5h4v2h-4V5z" />
-                  </svg>
-                </span>
-                <span>
-                  <span class="block text-sm font-semibold text-white group-hover:text-gold-400">Expérience</span>
-                  <span class="block text-xs text-zinc-400">TENET CORP &amp; Hackathon Google</span>
-                </span>
-              </a>
-              <a href="#education" class="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 transition-colors group" role="menuitem">
-                <span class="mt-0.5 w-8 h-8 rounded-lg bg-gold-500/15 text-gold-400 inline-flex items-center justify-center shrink-0 group-hover:bg-gold-500 group-hover:text-zinc-950 transition-colors">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6m-4-3l4 2 4-2" />
-                  </svg>
-                </span>
-                <span>
-                  <span class="block text-sm font-semibold text-white group-hover:text-gold-400">Formation</span>
-                  <span class="block text-xs text-zinc-400">Licence Génie Logiciel &amp; BTS IDA</span>
-                </span>
-              </a>
-              <div class="my-1.5 border-t border-white/10"></div>
-              <a href="Docs/Cv New ST 2026 .pdf" target="_blank" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-gold-400 hover:bg-white/5 transition-colors" role="menuitem">
-                <span>Télécharger le CV (PDF)</span>
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <a href="#projects" data-nav-link="projects" class="px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 transition-colors hover:text-gold-400 hover:bg-white/5">
-            Projets
-          </a>
-          <a href="#recommendations" data-nav-link="recommendations" class="px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-300 transition-colors hover:text-gold-400 hover:bg-white/5">
-            Avis
-          </a>
-        </nav>
-
-        <!-- Actions Desktop : Palette rapide + Contact dynamique -->
-        <div class="hidden md:flex items-center gap-2.5">
-          <button
-            type="button"
-            data-open-command
-            title="Navigation rapide (Ctrl+K)"
-            class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-zinc-300 hover:border-gold-500/60 hover:text-gold-400 transition-colors"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
-            </svg>
-            <span>Ctrl+K</span>
-          </button>
-
-          <div class="relative" data-dropdown>
-            <button
-              type="button"
-              data-dropdown-trigger
-              aria-expanded="false"
-              aria-haspopup="true"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold-500 text-zinc-950 text-sm font-bold transition-all duration-200 hover:bg-gold-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
-            >
-              <span>Me contacter</span>
-              <svg data-dropdown-chevron class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-
-            <div data-dropdown-panel class="menu-panel absolute right-0 mt-2.5 w-64 rounded-2xl bg-zinc-900 border border-white/15 shadow-2xl p-2" role="menu">
-              <a href="mailto:sannetia2003@example.com" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 hover:text-gold-400 transition-colors" role="menuitem">
-                <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                <span>Envoyer un email</span>
-              </a>
-              <button type="button" data-copy-email="sannetia2003@example.com" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 hover:text-gold-400 transition-colors text-left" role="menuitem">
-                <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-                <span data-copy-label>Copier l&apos;email</span>
-              </button>
-              <div class="my-1.5 border-t border-white/10"></div>
-              <a href="https://Wa.me/+22597965200/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-gold-400 transition-colors" role="menuitem">
-                <span>WhatsApp</span>
-                <span class="text-xs text-zinc-500">↗</span>
-              </a>
-              <a href="https://www.linkedin.com/in/aim%C3%A9-chrys-fabrice-s-b7249a1a9/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-gold-400 transition-colors" role="menuitem">
-                <span>LinkedIn</span>
-                <span class="text-xs text-zinc-500">↗</span>
-              </a>
-              <a href="https://github.com/CHRYSOVR" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-gold-400 transition-colors" role="menuitem">
-                <span>GitHub</span>
-                <span class="text-xs text-zinc-500">↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mobile controls -->
-        <div class="flex md:hidden items-center gap-2">
-          <button
-            type="button"
-            data-open-command
-            aria-label="Recherche rapide"
-            class="p-2 rounded-lg text-zinc-300 hover:bg-white/10"
-          >
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
-            </svg>
-          </button>
-          <button
-            id="mobile-menu-btn"
-            type="button"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-            aria-label="Ouvrir le menu"
-            class="inline-flex items-center justify-center p-2 rounded-lg text-zinc-300 hover:bg-white/10"
-          >
-            <svg id="mobile-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-            <svg id="mobile-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      </div>
+  <!-- HUD Ticker Supérieur -->
+  <header id="hud-ticker">
+    <div class="hud-left">
+      <span class="hud-indicator">
+        <span class="hud-pulse"></span> SYSTEM: ONLINE
+      </span>
+      <span class="hud-metric hud-hide-mobile">
+        CORE: <strong>PHP 8.3</strong>
+      </span>
+      <span class="hud-metric hud-hide-mobile">
+        STACK: <strong>LARAVEL · REACT · MYSQL</strong>
+      </span>
     </div>
-
-    <!-- Menu Mobile -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-zinc-950">
-      <div class="max-w-6xl mx-auto px-4 py-3 space-y-1">
-        <a href="#hero" class="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5 hover:text-gold-400">Accueil</a>
-        <a href="#skills" class="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5 hover:text-gold-400">Compétences</a>
-
-        <div>
-          <button
-            id="mobile-parcours-btn"
-            type="button"
-            aria-expanded="false"
-            class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5 hover:text-gold-400"
-          >
-            <span>Parcours</span>
-            <svg id="mobile-parcours-chevron" class="w-4 h-4 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-          <div id="mobile-parcours-content" class="accordion-content">
-            <div class="accordion-inner pl-4 space-y-1">
-              <a href="#experience" class="block px-3 py-1.5 rounded-lg text-sm text-zinc-400 hover:text-gold-400">Expérience professionnelle</a>
-              <a href="#education" class="block px-3 py-1.5 rounded-lg text-sm text-zinc-400 hover:text-gold-400">Éducation &amp; Diplômes</a>
-              <a href="Docs/Cv New ST 2026 .pdf" target="_blank" class="block px-3 py-1.5 rounded-lg text-sm font-semibold text-gold-400">Télécharger le CV (PDF)</a>
-            </div>
-          </div>
-        </div>
-
-        <a href="#projects" class="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5 hover:text-gold-400">Projets</a>
-        <a href="#recommendations" class="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-200 hover:bg-white/5 hover:text-gold-400">Recommandations</a>
-
-        <div class="pt-2 mt-2 border-t border-white/10 flex items-center gap-2">
-          <a href="mailto:sannetia2003@example.com" class="flex-1 text-center px-4 py-2.5 rounded-xl bg-gold-500 text-zinc-950 text-sm font-bold">
-            Envoyer un email
-          </a>
-          <a href="https://Wa.me/+22597965200/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl border border-white/15 text-sm font-medium text-zinc-200">
-            WhatsApp
-          </a>
-        </div>
-      </div>
+    <div class="hud-right">
+      <span id="hud-clock" class="hud-metric">UTC --:--:--</span>
+      <button id="sound-toggle-btn" class="hud-btn" onclick="cyberAudio.toggle()" title="Activer / Désactiver les sons futuristes">
+        SFX OFF
+      </button>
+      <button class="hud-btn" onclick="openTerminal()" title="Ouvrir le terminal interactif (Ctrl+K)">
+        &gt;_ CLI [Ctrl+K]
+      </button>
     </div>
   </header>
 
-  <main>
+  <!-- Navigation Principale -->
+  <nav id="main-nav">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-code">&lt;</span>Chrys Sanne-Tia<span class="brand-code">/&gt;</span>
+        <span class="brand-tag">FULL-STACK</span>
+      </a>
+      <div class="nav-links-wrap">
+        <ul id="nav-menu">
+          <li><a href="#hero" class="nav-link active">Accueil</a></li>
+          <li><a href="#skills" class="nav-link">Compétences</a></li>
+          <li><a href="#experience" class="nav-link">Expérience</a></li>
+          <li><a href="#education" class="nav-link">Éducation</a></li>
+          <li><a href="#projects" class="nav-link">Projets</a></li>
+          <li><a href="#recommendations" class="nav-link">Avis</a></li>
+        </ul>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu Mobile">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
 
-    <!-- 1. HERO MONUMENTAL OBSIDIENNE -->
-    <section id="hero" class="relative overflow-hidden bg-zinc-950 text-white">
-      <div class="obsidian-grid absolute inset-0 pointer-events-none"></div>
-      <div class="absolute top-12 right-1/4 w-[28rem] h-[28rem] rounded-full bg-gold-500/10 blur-[120px] pointer-events-none"></div>
+  <!-- Contenu Principal -->
+  <main class="page-container">
 
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-24 sm:pb-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-          <div class="lg:col-span-7 space-y-7">
-            <div class="hero-line-mask">
-              <div class="hero-line-anim hero-delay-1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-gold-500/30 text-gold-300 text-xs font-mono">
-                <span class="relative flex h-2 w-2">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2 w-2 bg-gold-500"></span>
-                </span>
-                DISPONIBLE · CÔTE D&apos;IVOIRE &amp; REMOTE
-              </div>
-            </div>
-
-            <div class="space-y-3">
-              <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-tight leading-[1.03]">
-                <span class="hero-line-mask block"><span class="hero-line-anim hero-delay-1 text-white">Chrys</span></span>
-                <span class="hero-line-mask block"><span class="hero-line-anim hero-delay-2 text-gold-400">Sanne-Tia.</span></span>
-              </h1>
-              <div class="hero-line-mask">
-                <p class="hero-line-anim hero-delay-3 text-lg sm:text-2xl font-medium text-zinc-300 tracking-tight pt-1">
-                  Développeur Web Full-Stack <span class="text-gold-500 mx-1">/</span> PHP, Laravel, React &amp; MySQL
-                </p>
-              </div>
-            </div>
-
-            <div class="hero-line-mask">
-              <p class="hero-line-anim hero-delay-4 text-base sm:text-lg text-zinc-400 leading-relaxed max-w-xl">
-                Titulaire d&apos;une Licence Professionnelle en Génie Logiciel, je conçois des architectures web fiables, rapides et soignées — de la modélisation SQL aux interfaces interactives.
-              </p>
-            </div>
-
-            <div class="hero-line-mask">
-              <div class="hero-line-anim hero-delay-4 flex flex-wrap items-center gap-3.5 pt-2">
-                <a href="Docs/Cv New ST 2026 .pdf" target="_blank" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gold-500 text-zinc-950 text-sm font-bold transition-all duration-200 hover:bg-gold-400 hover:-translate-y-0.5 shadow-lg shadow-gold-500/15">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-                  </svg>
-                  Télécharger mon CV
-                </a>
-                <a href="#projects" class="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm font-semibold transition-all duration-200 hover:border-gold-500/60 hover:text-gold-300">
-                  Explorer les projets
-                  <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </a>
-              </div>
+    <!-- SECTION HERO -->
+    <section id="hero">
+      <div class="hero-grid">
+        <div class="hero-photo-wrapper">
+          <div class="orbit-ring"></div>
+          <div class="hex-frame">
+            <div class="hex-frame-inner">
+              <img src="images/Tof.jpeg" alt="Photo de Chrys Sanne-Tia" loading="eager" />
+              <div class="hex-scanner"></div>
             </div>
           </div>
-
-          <!-- Portrait 3D Tilt interactif -->
-          <div class="lg:col-span-5 flex justify-center lg:justify-end">
-            <div id="hero-tilt-card" class="tilt-card relative w-72 sm:w-80 rounded-3xl bg-zinc-900 border border-white/15 p-3 shadow-2xl">
-              <div class="tilt-sheen absolute inset-0 rounded-3xl pointer-events-none z-20"></div>
-
-              <!-- Repères architecturaux d'angle -->
-              <span class="absolute -top-2 -left-2 text-gold-500 font-mono text-xs select-none">+</span>
-              <span class="absolute -top-2 -right-2 text-gold-500 font-mono text-xs select-none">+</span>
-              <span class="absolute -bottom-2 -left-2 text-gold-500 font-mono text-xs select-none">+</span>
-              <span class="absolute -bottom-2 -right-2 text-gold-500 font-mono text-xs select-none">+</span>
-
-              <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-100">
-                <img
-                  src="images/Tof.jpeg"
-                  alt="Portrait de Chrys Sanne-Tia"
-                  loading="eager"
-                  class="w-full h-full object-cover object-top"
-                />
-                <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-zinc-950/60 to-transparent pointer-events-none"></div>
-              </div>
-
-              <div class="pt-3.5 pb-1 px-1.5 flex items-center justify-between">
-                <div>
-                  <p class="text-sm font-semibold text-white">Aimé Chrys F. Sanne-Tia</p>
-                  <p class="text-xs font-mono text-zinc-400">Licence Génie Logiciel</p>
-                </div>
-                <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-lg bg-gold-500/15 text-gold-300 border border-gold-500/30">
-                  PHP · REACT
-                </span>
-              </div>
-            </div>
+          <div class="avatar-badge">
+            <span class="hud-pulse"></span>
+            <span>DISPONIBLE / OPEN TO WORK</span>
           </div>
         </div>
-      </div>
 
-      <!-- Ruban technique défilant (Marquee) -->
-      <div class="border-t border-white/10 bg-zinc-900/50 py-4 overflow-hidden marquee-wrap">
-        <div class="marquee-track font-mono text-xs tracking-widest uppercase text-zinc-400">
-          <div class="flex items-center gap-8 px-4">
-            <span>PHP 8+</span><span class="text-gold-500">◆</span>
-            <span>Laravel</span><span class="text-gold-500">◆</span>
-            <span>React JS</span><span class="text-gold-500">◆</span>
-            <span>MySQL</span><span class="text-gold-500">◆</span>
-            <span>Architecture MVC</span><span class="text-gold-500">◆</span>
-            <span>API REST</span><span class="text-gold-500">◆</span>
-            <span>Tailwind CSS</span><span class="text-gold-500">◆</span>
-            <span>JavaScript ES6+</span><span class="text-gold-500">◆</span>
-            <span>Git &amp; GitHub</span><span class="text-gold-500">◆</span>
+        <div class="hero-content">
+          <p class="hero-tag">&gt; sys_init_profile: <span class="blink">chrys_sanne_tia.php</span></p>
+          <h1 class="glitch" data-text="Chrys Sanne-Tia">Chrys Sanne-Tia</h1>
+          <div class="hero-subtitle">
+            <span>Développeur Web Full-Stack</span>
+            <span style="color:var(--purple);">&#9670;</span>
+            <strong>PHP / Laravel / React / MySQL</strong>
           </div>
-          <div class="flex items-center gap-8 px-4" aria-hidden="true">
-            <span>PHP 8+</span><span class="text-gold-500">◆</span>
-            <span>Laravel</span><span class="text-gold-500">◆</span>
-            <span>React JS</span><span class="text-gold-500">◆</span>
-            <span>MySQL</span><span class="text-gold-500">◆</span>
-            <span>Architecture MVC</span><span class="text-gold-500">◆</span>
-            <span>API REST</span><span class="text-gold-500">◆</span>
-            <span>Tailwind CSS</span><span class="text-gold-500">◆</span>
-            <span>JavaScript ES6+</span><span class="text-gold-500">◆</span>
-            <span>Git &amp; GitHub</span><span class="text-gold-500">◆</span>
+          <p class="hero-bio">
+            Développeur passionné par la conception d&apos;architectures web pérennes, réactives et performantes. Je privilégie le pragmatisme, la qualité du code et la résolution concrète des défis techniques.
+          </p>
+          <div class="hero-badges">
+            <span class="hero-chip highlight">Côte d&apos;Ivoire</span>
+            <span class="hero-chip">Licence Génie Logiciel</span>
+            <span class="hero-chip">Architecture MVC &amp; API REST</span>
+            <span class="hero-chip">Haute Performance</span>
+          </div>
+          <div class="hero-cta">
+            <a href="Docs/Cv New ST 2026 .pdf" target="_blank" class="btn-neon btn-primary-neon">
+              <span>&#8681;</span> Télécharger mon CV (PDF)
+            </a>
+            <a href="#projects" class="btn-neon btn-secondary-neon">
+              <span>&#9672;</span> Explorer mes projets
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. COMPÉTENCES — SECTION ALBÂTRE HAUT CONTRASTE -->
-    <section id="skills" class="relative bg-[#F5F3EE] text-zinc-900 py-20 sm:py-24 overflow-hidden">
-      <div class="alabaster-dots absolute inset-0 opacity-60 pointer-events-none"></div>
-
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12" data-reveal>
-          <div>
-            <p class="text-xs font-mono uppercase tracking-widest text-gold-600 mb-2">01 / Compétences</p>
-            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950">
-              Maîtrise &amp; Stack
-            </h2>
-          </div>
-
-          <!-- Onglets avec pilule glissante -->
-          <div id="skills-tablist" class="sliding-tabs inline-flex flex-wrap items-center p-1 rounded-2xl bg-white border border-zinc-200 shadow-sm" role="tablist" aria-label="Filtrer les compétences">
-            <div class="tab-glider"></div>
-            <button type="button" data-skill-tab="all" aria-selected="true" class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-950 transition-colors">
-              Toutes
-            </button>
-            <button type="button" data-skill-tab="backend" aria-selected="false" class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-600 transition-colors">
-              Back-End
-            </button>
-            <button type="button" data-skill-tab="frontend" aria-selected="false" class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-600 transition-colors">
-              Front-End
-            </button>
-            <button type="button" data-skill-tab="tools" aria-selected="false" class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-600 transition-colors">
-              Outils &amp; CMS
-            </button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Carte Obsidienne Spotlight Back-End -->
-          <div data-skill-group="backend" data-reveal class="spotlight-card lg:col-span-6 rounded-3xl bg-zinc-950 text-white p-8 shadow-xl border border-zinc-800 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-6">
-                <span class="w-11 h-11 rounded-2xl bg-gold-500 text-zinc-950 inline-flex items-center justify-center">
-                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
-                  </svg>
-                </span>
-                <span class="text-xs font-mono text-gold-400">CORE ENGINE</span>
-              </div>
-              <h3 class="font-display text-2xl font-bold mb-2">Back-End &amp; Bases de Données</h3>
-              <p class="text-sm text-zinc-400 leading-relaxed mb-7 max-w-md">
-                Architecture MVC claire, requêtes SQL optimisées, authentification sécurisée (sessions, bcrypt) et conception d&apos;API REST fiables.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-2.5">
-              <a href="https://www.php.net/downloads.php" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-medium text-white hover:border-gold-500 hover:text-gold-300 transition-colors">PHP 8+</a>
-              <a href="https://laravel.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-medium text-white hover:border-gold-500 hover:text-gold-300 transition-colors">Laravel</a>
-              <a href="https://www.mysql.com/fr/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-medium text-white hover:border-gold-500 hover:text-gold-300 transition-colors">MySQL</a>
-              <span class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-zinc-300">Architecture MVC</span>
-              <span class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-zinc-300">API REST</span>
-            </div>
-          </div>
-
-          <!-- Carte Front-End -->
-          <div data-skill-group="frontend" data-reveal data-reveal-delay="80" class="lg:col-span-6 rounded-3xl bg-white border border-zinc-200/90 p-8 shadow-sm hover:border-gold-500/50 hover:shadow-lg transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-6">
-                <span class="w-11 h-11 rounded-2xl bg-zinc-950 text-gold-400 inline-flex items-center justify-center">
-                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                  </svg>
-                </span>
-                <span class="text-xs font-mono text-zinc-400">INTERFACE &amp; UI</span>
-              </div>
-              <h3 class="font-display text-2xl font-bold text-zinc-950 mb-2">Front-End Moderne</h3>
-              <p class="text-sm text-zinc-600 leading-relaxed mb-7 max-w-md">
-                Interfaces fluides, responsives et accessibles avec une attention particulière portée à la hiérarchie visuelle et aux micro-interactions.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-2.5">
-              <a href="https://developer.mozilla.org/fr/docs/Web/HTML" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#F5F3EE] border border-zinc-200 text-sm font-medium text-zinc-800 hover:border-gold-600 hover:text-gold-600 transition-colors">HTML5</a>
-              <a href="https://devdocs.io/css/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#F5F3EE] border border-zinc-200 text-sm font-medium text-zinc-800 hover:border-gold-600 hover:text-gold-600 transition-colors">CSS3</a>
-              <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#F5F3EE] border border-zinc-200 text-sm font-medium text-zinc-800 hover:border-gold-600 hover:text-gold-600 transition-colors">JavaScript</a>
-              <a href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#F5F3EE] border border-zinc-200 text-sm font-medium text-zinc-800 hover:border-gold-600 hover:text-gold-600 transition-colors">Bootstrap</a>
-              <a href="https://react.dev/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#F5F3EE] border border-zinc-200 text-sm font-medium text-zinc-800 hover:border-gold-600 hover:text-gold-600 transition-colors">React JS</a>
-            </div>
-          </div>
-
-          <!-- Carte Outils & CMS (pleine largeur Bento) -->
-          <div data-skill-group="tools" data-reveal data-reveal-delay="120" class="lg:col-span-12 rounded-3xl bg-white border border-zinc-200/90 p-7 sm:p-8 shadow-sm hover:border-gold-500/50 transition-all flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div class="space-y-1.5 max-w-xl">
-              <span class="text-xs font-mono text-gold-600 uppercase tracking-wider">Écosystème &amp; Production</span>
-              <h3 class="font-display text-xl font-bold text-zinc-950">Outils, Versionning &amp; CMS</h3>
-              <p class="text-sm text-zinc-600">Flux de travail collaboratif, intégration CMS sur mesure et administration système Linux.</p>
-            </div>
-            <div class="flex flex-wrap gap-2.5">
-              <a href="https://github.com/CHRYSOVR" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#F5F3EE] border border-zinc-200 text-sm font-medium text-zinc-800 hover:border-gold-600 hover:text-gold-600 transition-colors">Git / GitHub</a>
-              <a href="https://fr.wordpress.org/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#F5F3EE] border border-zinc-200 text-sm font-medium text-zinc-800 hover:border-gold-600 hover:text-gold-600 transition-colors">WordPress</a>
-              <a href="https://new.drupal.org/home" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#F5F3EE] border border-zinc-200 text-sm font-medium text-zinc-800 hover:border-gold-600 hover:text-gold-600 transition-colors">Drupal</a>
-              <span class="px-4 py-2 rounded-xl bg-[#F5F3EE] border border-zinc-200 text-sm text-zinc-800">Linux / Bash</span>
-            </div>
-          </div>
-        </div>
+    <!-- SECTION COMPÉTENCES -->
+    <section id="skills">
+      <div class="section-header" data-reveal>
+        <span class="section-tag">&lt;skills_matrix&gt;</span>
+        <h2>Arsenal Technique</h2>
+        <div class="neon-divider"></div>
       </div>
-    </section>
 
-    <!-- 3. PARCOURS STICKY SPLIT (EXPÉRIENCE & FORMATION) -->
-    <section id="experience" class="bg-zinc-950 text-white py-20 sm:py-28 border-y border-white/10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-
-          <!-- Colonne gauche Sticky avec Switcher dynamique -->
-          <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6" data-reveal>
-            <div>
-              <p class="text-xs font-mono uppercase tracking-widest text-gold-400 mb-2">02 / Parcours</p>
-              <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">
-                Expérience &amp; Formation
-              </h2>
-            </div>
-
-            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
-              Une progression ancrée dans la pratique : projets d&apos;entreprise, compétitions techniques et formation académique en génie logiciel.
-            </p>
-
-            <!-- Switcher dynamique avec glider -->
-            <div id="parcours-tablist" class="sliding-tabs inline-flex p-1 rounded-2xl bg-zinc-900 border border-white/10" role="tablist" aria-label="Filtrer le parcours">
-              <div class="tab-glider"></div>
-              <button type="button" data-parcours-tab="all" aria-selected="true" class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-950 transition-colors">
-                Tout voir
-              </button>
-              <button type="button" data-parcours-tab="exp" aria-selected="false" class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-400 transition-colors">
-                Expérience
-              </button>
-              <button type="button" data-parcours-tab="edu" aria-selected="false" class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-400 transition-colors">
-                Formation
-              </button>
-            </div>
-
-            <div class="pt-2">
-              <a href="Docs/Cv New ST 2026 .pdf" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold text-gold-400 hover:text-gold-300 transition-colors">
-                <span>Consulter le CV complet (PDF)</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Colonne droite Timeline animée au scroll -->
-          <div class="lg:col-span-7 relative pl-8 sm:pl-10 space-y-6">
-            <div class="absolute left-2.5 top-2 bottom-2 w-[2px] bg-zinc-800 rounded-full overflow-hidden">
-              <div id="parcours-line-fill" class="w-full h-full bg-gold-500"></div>
-            </div>
-
-            <!-- Expérience 01 -->
-            <article data-parcours-type="exp" data-reveal class="spotlight-card relative rounded-3xl bg-zinc-900 border border-white/10 p-6 sm:p-7 hover:border-gold-500/40 transition-colors">
-              <span class="absolute -left-[2.15rem] sm:-left-[2.65rem] top-7 w-3.5 h-3.5 rounded-full bg-gold-500 ring-4 ring-zinc-950"></span>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-gold-500/15 text-gold-300 border border-gold-500/30">Janvier 2025 – Mars 2025</span>
-                <span class="text-xs font-mono text-zinc-500">EXPÉRIENCE · 01</span>
-              </div>
-              <h3 class="font-display text-xl font-bold text-white">TENET CORP</h3>
-              <p class="text-sm font-medium text-gold-400 mt-0.5 mb-4">Stage de Validation BTS — Développeur Web</p>
-              <ul class="space-y-2 text-sm text-zinc-300">
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0"></span>
-                  <span>Conception et développement complet d&apos;un site web de gestion d&apos;une salle de gym (inscriptions, abonnements, planning).</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0"></span>
-                  <span>Extension du logiciel interne de l&apos;entreprise avec de nouveaux modules fonctionnels.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0"></span>
-                  <span>Collaboration avec l&apos;équipe technique sur des livrables de production et optimisation des requêtes SQL.</span>
-                </li>
-              </ul>
-            </article>
-
-            <!-- Expérience 02 -->
-            <article data-parcours-type="exp" data-reveal class="spotlight-card relative rounded-3xl bg-zinc-900 border border-white/10 p-6 sm:p-7 hover:border-gold-500/40 transition-colors">
-              <span class="absolute -left-[2.15rem] sm:-left-[2.65rem] top-7 w-3.5 h-3.5 rounded-full bg-gold-500 ring-4 ring-zinc-950"></span>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-gold-500/15 text-gold-300 border border-gold-500/30">20 Juillet 2025</span>
-                <span class="text-xs font-mono text-zinc-500">EXPÉRIENCE · 02</span>
-              </div>
-              <h3 class="font-display text-xl font-bold text-white">Hackathon Google</h3>
-              <p class="text-sm font-medium text-gold-400 mt-0.5 mb-4">Développeur Web &amp; Mobile</p>
-              <ul class="space-y-2 text-sm text-zinc-300">
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0"></span>
-                  <span>Développement d&apos;une plateforme dédiée à la traduction et à la valorisation des langues locales.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0"></span>
-                  <span>Optimisation des temps de réponse et intégration d&apos;interfaces adaptatives pour smartphones.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0"></span>
-                  <span>Déploiement rapide sous contrainte de temps et travail collaboratif en méthode agile.</span>
-                </li>
-              </ul>
-            </article>
-
-            <!-- Ancre Éducation -->
-            <div id="education" class="scroll-mt-28"></div>
-
-            <!-- Éducation 01 -->
-            <article data-parcours-type="edu" data-reveal class="spotlight-card relative rounded-3xl bg-zinc-900/70 border border-white/10 p-6 hover:border-gold-500/40 transition-colors">
-              <span class="absolute -left-[2.15rem] sm:-left-[2.65rem] top-7 w-3 h-3 rounded-full bg-zinc-600 ring-4 ring-zinc-950"></span>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-mono text-gold-400">2022 – 2025</span>
-                <span class="text-xs font-mono text-zinc-500">GECOS FORMATION</span>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-1.5">Licence Professionnelle en Génie Logiciel</h3>
-              <p class="text-sm text-zinc-400">Algorithmique avancée, bases de données relationnelles, conception MVC et architectures client-serveur.</p>
-            </article>
-
-            <!-- Éducation 02 -->
-            <article data-parcours-type="edu" data-reveal class="spotlight-card relative rounded-3xl bg-zinc-900/70 border border-white/10 p-6 hover:border-gold-500/40 transition-colors">
-              <span class="absolute -left-[2.15rem] sm:-left-[2.65rem] top-7 w-3 h-3 rounded-full bg-zinc-600 ring-4 ring-zinc-950"></span>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-mono text-zinc-400">2022 – 2024</span>
-                <span class="text-xs font-mono text-zinc-500">GECOS FORMATION</span>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-1.5">Brevet de Technicien Supérieur (BTS IDA)</h3>
-              <p class="text-sm text-zinc-400">Informatique et Développement d&apos;Applications : programmation web, administration réseau et systèmes de gestion.</p>
-            </article>
-
-            <!-- Éducation 03 -->
-            <article data-parcours-type="edu" data-reveal class="spotlight-card relative rounded-3xl bg-zinc-900/70 border border-white/10 p-6 hover:border-gold-500/40 transition-colors">
-              <span class="absolute -left-[2.15rem] sm:-left-[2.65rem] top-7 w-3 h-3 rounded-full bg-zinc-600 ring-4 ring-zinc-950"></span>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-mono text-gold-400">2023 – Présent</span>
-                <span class="text-xs font-mono text-zinc-500">UDEMY / PROJETS</span>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-1.5">Perfectionnement Full-Stack (PHP, Laravel, React, MySQL)</h3>
-              <p class="text-sm text-zinc-400">Réalisation continue d&apos;applications pratiques, sécurisation des formulaires, gestion des sessions et intégration API.</p>
-            </article>
-
-            <!-- Éducation 04 -->
-            <article data-parcours-type="edu" data-reveal class="spotlight-card relative rounded-3xl bg-zinc-900/70 border border-white/10 p-6 hover:border-gold-500/40 transition-colors">
-              <span class="absolute -left-[2.15rem] sm:-left-[2.65rem] top-7 w-3 h-3 rounded-full bg-zinc-600 ring-4 ring-zinc-950"></span>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-mono text-zinc-400">2022</span>
-                <span class="text-xs font-mono text-zinc-500">COLLÈGE SAINT CHALMEL YOPOUGON</span>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-1.5">Baccalauréat Série D (Scientifique)</h3>
-              <p class="text-sm text-zinc-400">Solide base en logique mathématique et raisonnement analytique.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. PROJETS — GALERIE ALBÂTRE AVEC SCHÉMAS SVG SUR MESURE -->
-    <section id="projects" class="bg-[#F5F3EE] text-zinc-900 py-20 sm:py-24">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12" data-reveal>
-          <div>
-            <p class="text-xs font-mono uppercase tracking-widest text-gold-600 mb-2">03 / Réalisations</p>
-            <div class="flex items-baseline gap-3">
-              <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950">Projets Sélectionnés</h2>
-              <span id="projects-visible-count" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-white border border-zinc-200 text-zinc-600">6 projets</span>
-            </div>
-          </div>
-
-          <div id="projects-tablist" class="sliding-tabs inline-flex flex-wrap items-center p-1 rounded-2xl bg-white border border-zinc-200 shadow-sm" role="group" aria-label="Filtrer les projets">
-            <div class="tab-glider"></div>
-            <button type="button" data-project-filter="all" aria-pressed="true" class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-950 transition-colors">
-              Tous
-            </button>
-            <button type="button" data-project-filter="php" aria-pressed="false" class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-600 transition-colors">
-              PHP / Back-End
-            </button>
-            <button type="button" data-project-filter="fullstack" aria-pressed="false" class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-600 transition-colors">
-              Full-Stack
-            </button>
-            <button type="button" data-project-filter="frontend" aria-pressed="false" class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-600 transition-colors">
-              Front-End
-            </button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Projet 1 -->
-          <article data-reveal class="project-card group rounded-3xl bg-white border border-zinc-200/90 overflow-hidden shadow-sm hover:border-gold-500/60 hover:shadow-xl flex flex-col justify-between" data-category="php">
-            <div>
-              <div class="h-36 bg-zinc-950 p-5 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-mono text-gold-400">01 · BACK-END</span>
-                  <span class="w-2 h-2 rounded-full bg-gold-500"></span>
-                </div>
-                <!-- Schéma architectural minimal -->
-                <svg class="w-full h-14 text-zinc-700 group-hover:text-gold-400/80 transition-colors" viewBox="0 0 240 56" fill="none">
-                  <rect x="8" y="10" width="54" height="36" rx="8" stroke="currentColor" stroke-width="1.5"/>
-                  <path d="M24 34l9-9 7 7 5-5 7 7" stroke="#D49635" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M68 28h36" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
-                  <rect x="110" y="14" width="46" height="28" rx="6" stroke="currentColor" stroke-width="1.5"/>
-                  <path d="M162 28h28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
-                  <circle cx="210" cy="28" r="14" stroke="#D49635" stroke-width="1.5"/>
-                </svg>
-              </div>
-              <div class="p-6 pb-4">
-                <span class="inline-block text-[11px] font-mono font-medium text-gold-600 bg-gold-500/10 px-2.5 py-1 rounded-lg mb-3">PHP / MySQL / CSS3</span>
-                <h3 class="font-display text-xl font-bold text-zinc-950 mb-2">Hébergeur d&apos;Images</h3>
-                <p class="text-sm text-zinc-600 leading-relaxed">
-                  Application web sécurisée permettant de téléverser, indexer, prévisualiser et partager des images en ligne avec génération d&apos;URLs uniques.
-                </p>
-              </div>
-            </div>
-            <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-zinc-100">
-              <button
-                type="button"
-                data-project-preview
-                data-num="01 · BACK-END"
-                data-title="Hébergeur d'Images"
-                data-tech="PHP / MySQL / CSS3"
-                data-desc="Application web sécurisée permettant de téléverser, indexer, prévisualiser et partager des images en ligne avec génération d'URLs uniques."
-                data-highlights="Validation stricte des types MIME et taille de fichier|Stockage indexé en base MySQL avec identifiants uniques|Prévisualisation instantanée et lien de partage direct"
-                data-url="https://github.com/CHRYSOVR/Hebergeur-Images"
-                class="text-xs font-semibold text-zinc-700 hover:text-gold-600 transition-colors"
-              >
-                Aperçu rapide
-              </button>
-              <a href="https://github.com/CHRYSOVR/Hebergeur-Images" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-bold text-zinc-950 hover:text-gold-600 transition-colors">
-                <span>GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Projet 2 -->
-          <article data-reveal data-reveal-delay="70" class="project-card group rounded-3xl bg-white border border-zinc-200/90 overflow-hidden shadow-sm hover:border-gold-500/60 hover:shadow-xl flex flex-col justify-between" data-category="frontend">
-            <div>
-              <div class="h-36 bg-zinc-950 p-5 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-mono text-gold-400">02 · FRONT-END</span>
-                  <span class="w-2 h-2 rounded-full bg-gold-500"></span>
-                </div>
-                <svg class="w-full h-14 text-zinc-700 group-hover:text-gold-400/80 transition-colors" viewBox="0 0 240 56" fill="none">
-                  <rect x="10" y="8" width="130" height="40" rx="8" stroke="currentColor" stroke-width="1.5"/>
-                  <line x1="22" y1="20" x2="80" y2="20" stroke="#D49635" stroke-width="2" stroke-linecap="round"/>
-                  <line x1="22" y1="30" x2="120" y2="30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                  <line x1="22" y1="38" x2="96" y2="38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                  <rect x="160" y="10" width="68" height="36" rx="8" stroke="#D49635" stroke-width="1.5"/>
-                </svg>
-              </div>
-              <div class="p-6 pb-4">
-                <span class="inline-block text-[11px] font-mono font-medium text-gold-600 bg-gold-500/10 px-2.5 py-1 rounded-lg mb-3">HTML5 / CSS3 / JS</span>
-                <h3 class="font-display text-xl font-bold text-zinc-950 mb-2">CV en Ligne Interactif</h3>
-                <p class="text-sm text-zinc-600 leading-relaxed">
-                  Portfolio web responsive valorisant le parcours, les compétences et les projets avec une navigation fluide et des interactions dynamiques.
-                </p>
-              </div>
-            </div>
-            <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-zinc-100">
-              <button
-                type="button"
-                data-project-preview
-                data-num="02 · FRONT-END"
-                data-title="CV en Ligne Interactif"
-                data-tech="HTML5 / CSS3 / JavaScript"
-                data-desc="Portfolio web responsive valorisant le parcours, les compétences et les projets avec une navigation fluide et des interactions dynamiques."
-                data-highlights="Mise en page adaptative mobile et desktop|Navigation fluide entre les sections du CV|Mise en valeur structurée des expériences et diplômes"
-                data-url="https://github.com/CHRYSOVR/CV_en_ligne_Interactif"
-                class="text-xs font-semibold text-zinc-700 hover:text-gold-600 transition-colors"
-              >
-                Aperçu rapide
-              </button>
-              <a href="https://github.com/CHRYSOVR/CV_en_ligne_Interactif" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-bold text-zinc-950 hover:text-gold-600 transition-colors">
-                <span>GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Projet 3 -->
-          <article data-reveal data-reveal-delay="140" class="project-card group rounded-3xl bg-white border border-zinc-200/90 overflow-hidden shadow-sm hover:border-gold-500/60 hover:shadow-xl flex flex-col justify-between" data-category="php">
-            <div>
-              <div class="h-36 bg-zinc-950 p-5 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-mono text-gold-400">03 · BACK-END</span>
-                  <span class="w-2 h-2 rounded-full bg-gold-500"></span>
-                </div>
-                <svg class="w-full h-14 text-zinc-700 group-hover:text-gold-400/80 transition-colors" viewBox="0 0 240 56" fill="none">
-                  <rect x="8" y="16" width="84" height="24" rx="12" stroke="currentColor" stroke-width="1.5"/>
-                  <path d="M98 28h40" stroke="#D49635" stroke-width="1.8" stroke-linecap="round"/>
-                  <path d="M132 22l6 6-6 6" stroke="#D49635" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  <rect x="148" y="16" width="82" height="24" rx="12" stroke="#D49635" stroke-width="1.5"/>
-                </svg>
-              </div>
-              <div class="p-6 pb-4">
-                <span class="inline-block text-[11px] font-mono font-medium text-gold-600 bg-gold-500/10 px-2.5 py-1 rounded-lg mb-3">PHP / MySQL / MVC</span>
-                <h3 class="font-display text-xl font-bold text-zinc-950 mb-2">Raccourcisseur d&apos;URL</h3>
-                <p class="text-sm text-zinc-600 leading-relaxed">
-                  Système d&apos;encodage et de redirection d&apos;adresses web avec suivi des clics, requêtes préparées et protection anti-injection.
-                </p>
-              </div>
-            </div>
-            <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-zinc-100">
-              <button
-                type="button"
-                data-project-preview
-                data-num="03 · BACK-END"
-                data-title="Raccourcisseur d'URL Express"
-                data-tech="PHP / MySQL / Architecture MVC"
-                data-desc="Système d'encodage et de redirection d'adresses web avec suivi des clics, requêtes préparées et protection anti-injection."
-                data-highlights="Génération de raccourcis uniques et redirection HTTP rapide|Comptage et suivi des clics par lien|Protection SQL via PDO et validation des URLs soumises"
-                data-url="https://github.com/CHRYSOVR/Racourcisseur_D_URL_Express"
-                class="text-xs font-semibold text-zinc-700 hover:text-gold-600 transition-colors"
-              >
-                Aperçu rapide
-              </button>
-              <a href="https://github.com/CHRYSOVR/Racourcisseur_D_URL_Express" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-bold text-zinc-950 hover:text-gold-600 transition-colors">
-                <span>GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Projet 4 -->
-          <article data-reveal class="project-card group rounded-3xl bg-white border border-zinc-200/90 overflow-hidden shadow-sm hover:border-gold-500/60 hover:shadow-xl flex flex-col justify-between" data-category="fullstack">
-            <div>
-              <div class="h-36 bg-zinc-950 p-5 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-mono text-gold-400">04 · FULL-STACK</span>
-                  <span class="w-2 h-2 rounded-full bg-gold-500"></span>
-                </div>
-                <svg class="w-full h-14 text-zinc-700 group-hover:text-gold-400/80 transition-colors" viewBox="0 0 240 56" fill="none">
-                  <rect x="8" y="10" width="64" height="36" rx="8" stroke="currentColor" stroke-width="1.5"/>
-                  <rect x="84" y="10" width="64" height="36" rx="8" stroke="#D49635" stroke-width="1.5"/>
-                  <rect x="160" y="10" width="70" height="36" rx="8" stroke="currentColor" stroke-width="1.5"/>
-                  <path d="M98 34l8-10 7 6 9-12 8 16" stroke="#D49635" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <div class="p-6 pb-4">
-                <span class="inline-block text-[11px] font-mono font-medium text-gold-600 bg-gold-500/10 px-2.5 py-1 rounded-lg mb-3">PHP / MySQL / Bootstrap 5</span>
-                <h3 class="font-display text-xl font-bold text-zinc-950 mb-2">Gestion de Salle de GYM</h3>
-                <p class="text-sm text-zinc-600 leading-relaxed">
-                  Plateforme complète facilitant la gestion des adhérents, la souscription aux abonnements sportifs, les paiements et la planification.
-                </p>
-              </div>
-            </div>
-            <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-zinc-100">
-              <button
-                type="button"
-                data-project-preview
-                data-num="04 · FULL-STACK"
-                data-title="Site de Gestion de Salle de GYM"
-                data-tech="PHP / MySQL / Bootstrap 5 / JS"
-                data-desc="Plateforme complète facilitant la gestion des adhérents, la souscription aux abonnements sportifs, les paiements et la planification des séances."
-                data-highlights="Gestion complète des inscriptions et fiches membres|Souscription aux formules d'abonnement et suivi financier|Planification des séances et tableau de bord administrateur"
-                data-url="https://github.com/CHRYSOVR/gestionSalleDeGym"
-                class="text-xs font-semibold text-zinc-700 hover:text-gold-600 transition-colors"
-              >
-                Aperçu rapide
-              </button>
-              <a href="https://github.com/CHRYSOVR/gestionSalleDeGym" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-bold text-zinc-950 hover:text-gold-600 transition-colors">
-                <span>GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Projet 5 -->
-          <article data-reveal data-reveal-delay="70" class="project-card group rounded-3xl bg-white border border-zinc-200/90 overflow-hidden shadow-sm hover:border-gold-500/60 hover:shadow-xl flex flex-col justify-between" data-category="php">
-            <div>
-              <div class="h-36 bg-zinc-950 p-5 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-mono text-gold-400">05 · SÉCURITÉ</span>
-                  <span class="w-2 h-2 rounded-full bg-gold-500"></span>
-                </div>
-                <svg class="w-full h-14 text-zinc-700 group-hover:text-gold-400/80 transition-colors" viewBox="0 0 240 56" fill="none">
-                  <circle cx="48" cy="28" r="16" stroke="currentColor" stroke-width="1.5"/>
-                  <path d="M72 28h46" stroke="#D49635" stroke-width="1.5" stroke-dasharray="4 4"/>
-                  <rect x="124" y="16" width="38" height="24" rx="6" stroke="#D49635" stroke-width="1.5"/>
-                  <path d="M168 28h30" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
-                  <rect x="204" y="12" width="26" height="32" rx="6" stroke="currentColor" stroke-width="1.5"/>
-                </svg>
-              </div>
-              <div class="p-6 pb-4">
-                <span class="inline-block text-[11px] font-mono font-medium text-gold-600 bg-gold-500/10 px-2.5 py-1 rounded-lg mb-3">PHP / MySQL / Sessions</span>
-                <h3 class="font-display text-xl font-bold text-zinc-950 mb-2">Espace Membre Classique</h3>
-                <p class="text-sm text-zinc-600 leading-relaxed">
-                  Module d&apos;authentification avec hachage sécurisé des mots de passe (bcrypt), gestion des sessions et formulaire de contact.
-                </p>
-              </div>
-            </div>
-            <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-zinc-100">
-              <button
-                type="button"
-                data-project-preview
-                data-num="05 · SÉCURITÉ"
-                data-title="Espace Membre Classique"
-                data-tech="PHP / MySQL / Sessions"
-                data-desc="Module d'authentification avec hachage sécurisé des mots de passe (bcrypt), gestion des sessions et formulaire de contact."
-                data-highlights="Inscription, connexion et déconnexion sécurisées|Hachage des mots de passe avec bcrypt|Gestion des cookies de session et protection des routes"
-                data-url="https://github.com/CHRYSOVR/Espace_Membre_Classique"
-                class="text-xs font-semibold text-zinc-700 hover:text-gold-600 transition-colors"
-              >
-                Aperçu rapide
-              </button>
-              <a href="https://github.com/CHRYSOVR/Espace_Membre_Classique" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-bold text-zinc-950 hover:text-gold-600 transition-colors">
-                <span>GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Projet 6 -->
-          <article data-reveal data-reveal-delay="140" class="project-card group rounded-3xl bg-white border border-zinc-200/90 overflow-hidden shadow-sm hover:border-gold-500/60 hover:shadow-xl flex flex-col justify-between" data-category="fullstack">
-            <div>
-              <div class="h-36 bg-zinc-950 p-5 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-mono text-gold-400">06 · FULL-STACK</span>
-                  <span class="w-2 h-2 rounded-full bg-gold-500"></span>
-                </div>
-                <svg class="w-full h-14 text-zinc-700 group-hover:text-gold-400/80 transition-colors" viewBox="0 0 240 56" fill="none">
-                  <rect x="8" y="8" width="48" height="40" rx="6" stroke="currentColor" stroke-width="1.5"/>
-                  <rect x="64" y="8" width="48" height="40" rx="6" stroke="#D49635" stroke-width="1.5"/>
-                  <rect x="120" y="8" width="48" height="40" rx="6" stroke="currentColor" stroke-width="1.5"/>
-                  <rect x="176" y="8" width="54" height="40" rx="6" stroke="currentColor" stroke-width="1.5"/>
-                  <path d="M84 22l12 6-12 6V22z" stroke="#D49635" stroke-width="1.5" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <div class="p-6 pb-4">
-                <span class="inline-block text-[11px] font-mono font-medium text-gold-600 bg-gold-500/10 px-2.5 py-1 rounded-lg mb-3">PHP / MySQL / UI Streaming</span>
-                <h3 class="font-display text-xl font-bold text-zinc-950 mb-2">Espace Membre Netflix</h3>
-                <p class="text-sm text-zinc-600 leading-relaxed">
-                  Interface inspirée de Netflix intégrant la gestion des profils multi-utilisateurs, un catalogue multimédia et un tableau de bord admin.
-                </p>
-              </div>
-            </div>
-            <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-zinc-100">
-              <button
-                type="button"
-                data-project-preview
-                data-num="06 · FULL-STACK"
-                data-title="Espace Membre Façon Netflix"
-                data-tech="PHP / MySQL / Interface Streaming"
-                data-desc="Interface inspirée de Netflix intégrant la gestion des profils multi-utilisateurs, un catalogue multimédia et un tableau de bord administrateur."
-                data-highlights="Gestion de profils multi-utilisateurs par compte|Catalogue multimédia structuré par catégories|Panneau d'administration pour publier et gérer les contenus"
-                data-url="https://github.com/CHRYSOVR/espace_Membre_Comme_Netflix"
-                class="text-xs font-semibold text-zinc-700 hover:text-gold-600 transition-colors"
-              >
-                Aperçu rapide
-              </button>
-              <a href="https://github.com/CHRYSOVR/espace_Membre_Comme_Netflix" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-bold text-zinc-950 hover:text-gold-600 transition-colors">
-                <span>GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. RECOMMANDATIONS & FINALE OBSIDIENNE -->
-    <section id="recommendations" class="bg-zinc-950 text-white pt-20 sm:pt-24 pb-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10" data-reveal>
-          <div>
-            <p class="text-xs font-mono uppercase tracking-widest text-gold-400 mb-2">04 / Témoignages</p>
-            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">Recommandations</h2>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <button id="rec-prev" type="button" aria-label="Avis précédent" class="w-10 h-10 rounded-xl border border-white/15 bg-zinc-900 text-zinc-300 inline-flex items-center justify-center hover:border-gold-500 hover:text-gold-400 transition-colors">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      <div class="skills-grid">
+        <div class="skill-card spotlight-surface" data-reveal>
+          <div class="skill-card-header">
+            <span class="skill-card-icon">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
               </svg>
-            </button>
-            <button id="rec-next" type="button" aria-label="Avis suivant" class="w-10 h-10 rounded-xl border border-white/15 bg-zinc-900 text-zinc-300 inline-flex items-center justify-center hover:border-gold-500 hover:text-gold-400 transition-colors">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
+            </span>
+            <h3>Front-End</h3>
+          </div>
+          <div class="skill-card-body">
+            <a href="https://developer.mozilla.org/fr/docs/Web/HTML" target="_blank" rel="noopener noreferrer" class="skill-chip">
+              <span class="chip-dot"></span><span>HTML5</span>
+            </a>
+            <a href="https://devdocs.io/css/" target="_blank" rel="noopener noreferrer" class="skill-chip">
+              <span class="chip-dot"></span><span>CSS3</span>
+            </a>
+            <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" class="skill-chip">
+              <span class="chip-dot"></span><span>JavaScript</span>
+            </a>
+            <a href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer" class="skill-chip">
+              <span class="chip-dot"></span><span>Bootstrap</span>
+            </a>
+            <a href="https://react.dev/" target="_blank" rel="noopener noreferrer" class="skill-chip">
+              <span class="chip-dot"></span><span>React JS</span>
+            </a>
           </div>
         </div>
 
-        <div id="rec-carousel-box" data-reveal class="spotlight-card rounded-3xl bg-zinc-900 border border-white/10 p-8 sm:p-12">
+        <div class="skill-card spotlight-surface" data-reveal>
+          <div class="skill-card-header">
+            <span class="skill-card-icon">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+              </svg>
+            </span>
+            <h3>Back-End &amp; BDD</h3>
+          </div>
+          <div class="skill-card-body">
+            <a href="https://www.php.net/downloads.php" target="_blank" rel="noopener noreferrer" class="skill-chip">
+              <span class="chip-dot"></span><span>PHP 8+</span>
+            </a>
+            <a href="https://laravel.com/" target="_blank" rel="noopener noreferrer" class="skill-chip">
+              <span class="chip-dot"></span><span>Laravel</span>
+            </a>
+            <a href="https://www.mysql.com/fr/" target="_blank" rel="noopener noreferrer" class="skill-chip">
+              <span class="chip-dot"></span><span>MySQL</span>
+            </a>
+            <span class="skill-chip">
+              <span class="chip-dot"></span><span>Architecture MVC</span>
+            </span>
+            <span class="skill-chip">
+              <span class="chip-dot"></span><span>API REST</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="skill-card spotlight-surface" data-reveal>
+          <div class="skill-card-header">
+            <span class="skill-card-icon">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </span>
+            <h3>Outils &amp; CMS</h3>
+          </div>
+          <div class="skill-card-body">
+            <a href="https://github.com/CHRYSOVR" target="_blank" rel="noopener noreferrer" class="skill-chip">
+              <span class="chip-dot"></span><span>Git / GitHub</span>
+            </a>
+            <a href="https://fr.wordpress.org/" target="_blank" rel="noopener noreferrer" class="skill-chip">
+              <span class="chip-dot"></span><span>WordPress</span>
+            </a>
+            <a href="https://new.drupal.org/home" target="_blank" rel="noopener noreferrer" class="skill-chip">
+              <span class="chip-dot"></span><span>Drupal</span>
+            </a>
+            <span class="skill-chip">
+              <span class="chip-dot"></span><span>Linux / Bash</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <span class="section-tag">&lt;/skills_matrix&gt;</span>
+      </div>
+    </section>
+
+    <!-- SECTION EXPÉRIENCE -->
+    <section id="experience">
+      <div class="section-header" data-reveal>
+        <span class="section-tag">&lt;experience_log&gt;</span>
+        <h2>Expérience Professionnelle</h2>
+        <div class="neon-divider"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-entry tl-left" data-reveal>
+          <div class="tl-badge">&#9733;</div>
+          <div class="tl-panel spotlight-surface">
+            <h3>TENET CORP</h3>
+            <h4>Stage de Validation BTS — Développeur Web</h4>
+            <span class="tl-date">Janvier 2025 - Mars 2025</span>
+            <ul class="tl-tasks">
+              <li>Conception et développement complet d&apos;un site web de gestion d&apos;une salle de gym (inscriptions, abonnements, planning).</li>
+              <li>Extension du logiciel interne de l&apos;entreprise avec de nouveaux modules fonctionnels.</li>
+              <li>Collaboration étroite avec l&apos;équipe technique sur des livrables de production et optimisation des requêtes BDD.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-entry tl-right" data-reveal>
+          <div class="tl-badge">&#9733;</div>
+          <div class="tl-panel spotlight-surface">
+            <h3>Hackathon Google</h3>
+            <h4>Développeur Web &amp; Mobile</h4>
+            <span class="tl-date">20 Juillet 2025</span>
+            <ul class="tl-tasks">
+              <li>Développement d&apos;une plateforme moderne dédiée à la traduction et à la valorisation des langues locales.</li>
+              <li>Optimisation des temps de réponse et intégration d&apos;interfaces adaptatives pour smartphones et navigateurs lents.</li>
+              <li>Déploiement rapide sous contrainte de temps et travail collaboratif en méthode agile.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <span class="section-tag">&lt;/experience_log&gt;</span>
+      </div>
+    </section>
+
+    <!-- SECTION ÉDUCATION -->
+    <section id="education">
+      <div class="section-header" data-reveal>
+        <span class="section-tag">&lt;academic_trace&gt;</span>
+        <h2>Éducation &amp; Certifications</h2>
+        <div class="neon-divider"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-entry tl-left" data-reveal>
+          <div class="tl-badge">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6m-4-3l4 2 4-2" />
+            </svg>
+          </div>
+          <div class="tl-panel spotlight-surface">
+            <h3>GECOS FORMATION</h3>
+            <h4>Licence Professionnelle en Génie Logiciel</h4>
+            <span class="tl-date">2022 - 2025</span>
+            <p>Formation supérieure en ingénierie logicielle : algorithmique avancée, bases de données relationnelles, conception MVC et architectures client-serveur.</p>
+          </div>
+        </div>
+
+        <div class="tl-entry tl-right" data-reveal>
+          <div class="tl-badge">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6m-4-3l4 2 4-2" />
+            </svg>
+          </div>
+          <div class="tl-panel spotlight-surface">
+            <h3>GECOS FORMATION</h3>
+            <h4>Brevet de Technicien Supérieur (BTS IDA)</h4>
+            <span class="tl-date">2022 - 2024</span>
+            <p>Informatique et Développement d&apos;Applications. Maîtrise des fondamentaux de la programmation web, de l&apos;administration réseau et des systèmes de gestion.</p>
+          </div>
+        </div>
+
+        <div class="tl-entry tl-left" data-reveal>
+          <div class="tl-badge">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6m-4-3l4 2 4-2" />
+            </svg>
+          </div>
+          <div class="tl-panel spotlight-surface">
+            <h3>Formation Autodidacte &amp; Spécialisée (Udemy / Projets)</h3>
+            <h4>Perfectionnement Full-Stack (PHP, Laravel, React, MySQL)</h4>
+            <span class="tl-date">2023 - Présent</span>
+            <p>Réalisation continue d&apos;applications pratiques concrètes, sécurisation des formulaires, gestion des sessions, authentification et intégration API.</p>
+          </div>
+        </div>
+
+        <div class="tl-entry tl-right" data-reveal>
+          <div class="tl-badge">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6m-4-3l4 2 4-2" />
+            </svg>
+          </div>
+          <div class="tl-panel spotlight-surface">
+            <h3>Collège Saint Chalmel Yopougon</h3>
+            <h4>Baccalauréat Série D (Scientifique)</h4>
+            <span class="tl-date">2022</span>
+            <p>Obtention du baccalauréat scientifique avec une solide base en logique mathématique et raisonnement analytique.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <span class="section-tag">&lt;/academic_trace&gt;</span>
+      </div>
+    </section>
+
+    <!-- SECTION PROJETS -->
+    <section id="projects">
+      <div class="section-header" data-reveal>
+        <span class="section-tag">&lt;holocron_projects&gt;</span>
+        <h2>Projets Réalisés</h2>
+        <div class="neon-divider"></div>
+      </div>
+
+      <div class="projects-filter" data-reveal>
+        <button class="filter-btn active" data-filter="all" onclick="filterProjects('all')">Tous les projets</button>
+        <button class="filter-btn" data-filter="php" onclick="filterProjects('php')">PHP / Backend</button>
+        <button class="filter-btn" data-filter="fullstack" onclick="filterProjects('fullstack')">Full-Stack</button>
+        <button class="filter-btn" data-filter="frontend" onclick="filterProjects('frontend')">Front-End</button>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card spotlight-surface" data-reveal data-tech="php PHP / MySQL / CSS3">
+          <div class="project-top-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="project-filename">hebergeur_d_images.php</span>
+          </div>
+          <div class="project-body">
+            <h3>Hébergeur d&apos;Images</h3>
+            <span class="project-tech">PHP / MySQL / CSS3</span>
+            <p>Application web sécurisée permettant de téléverser, indexer, prévisualiser et partager des fichiers images en ligne avec génération d&apos;URLs uniques.</p>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/CHRYSOVR/Hebergeur-Images" target="_blank" rel="noopener noreferrer" class="btn-neon btn-small-neon btn-primary-neon">
+              &#9656; Voir sur GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card spotlight-surface" data-reveal data-tech="frontend HTML5 / CSS3 / JavaScript">
+          <div class="project-top-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="project-filename">cv_en_ligne_interactif.html</span>
+          </div>
+          <div class="project-body">
+            <h3>CV en Ligne Interactif</h3>
+            <span class="project-tech">HTML5 / CSS3 / JavaScript</span>
+            <p>Portfolio web responsive valorisant le parcours, les compétences et les projets avec navigation fluide et interactions dynamiques.</p>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/CHRYSOVR/CV_en_ligne_Interactif" target="_blank" rel="noopener noreferrer" class="btn-neon btn-small-neon btn-primary-neon">
+              &#9656; Voir sur GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card spotlight-surface" data-reveal data-tech="php PHP / MySQL / Architecture MVC">
+          <div class="project-top-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="project-filename">raccourcisseur_d_url_express.php</span>
+          </div>
+          <div class="project-body">
+            <h3>Raccourcisseur d&apos;URL Express</h3>
+            <span class="project-tech">PHP / MySQL / Architecture MVC</span>
+            <p>Système d&apos;encodage et de redirection d&apos;adresses web avec suivi des clics, requêtes préparées et protection anti-injection.</p>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/CHRYSOVR/Racourcisseur_D_URL_Express" target="_blank" rel="noopener noreferrer" class="btn-neon btn-small-neon btn-primary-neon">
+              &#9656; Voir sur GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card spotlight-surface" data-reveal data-tech="fullstack PHP / MySQL / Bootstrap 5 / JS">
+          <div class="project-top-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="project-filename">gestion_salle_de_gym.php</span>
+          </div>
+          <div class="project-body">
+            <h3>Site de Gestion de Salle de GYM</h3>
+            <span class="project-tech">PHP / MySQL / Bootstrap 5 / JS</span>
+            <p>Plateforme complète facilitant la gestion des adhérents, la souscription aux packs sportifs, les transactions financières et la planification des séances.</p>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/CHRYSOVR/gestionSalleDeGym" target="_blank" rel="noopener noreferrer" class="btn-neon btn-small-neon btn-primary-neon">
+              &#9656; Voir sur GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card spotlight-surface" data-reveal data-tech="php PHP / MySQL / Sessions">
+          <div class="project-top-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="project-filename">espace_membre_classique.php</span>
+          </div>
+          <div class="project-body">
+            <h3>Espace Membre Classique</h3>
+            <span class="project-tech">PHP / MySQL / Sessions</span>
+            <p>Module d&apos;authentification robuste avec hachage sécurisé des mots de passe (bcrypt), gestion des cookies de session et formulaire de contact direct.</p>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/CHRYSOVR/Espace_Membre_Classique" target="_blank" rel="noopener noreferrer" class="btn-neon btn-small-neon btn-primary-neon">
+              &#9656; Voir sur GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card spotlight-surface" data-reveal data-tech="fullstack PHP / MySQL / Interface Streaming">
+          <div class="project-top-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="project-filename">espace_membre_netflix.php</span>
+          </div>
+          <div class="project-body">
+            <h3>Espace Membre Façon Netflix</h3>
+            <span class="project-tech">PHP / MySQL / Interface Streaming</span>
+            <p>Interface interactive inspirée de Netflix intégrant la gestion des profils multi-utilisateurs, catalogue multimédia et tableau de bord administrateur.</p>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/CHRYSOVR/espace_Membre_Comme_Netflix" target="_blank" rel="noopener noreferrer" class="btn-neon btn-small-neon btn-primary-neon">
+              &#9656; Voir sur GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <span class="section-tag">&lt;/holocron_projects&gt;</span>
+      </div>
+    </section>
+
+    <!-- SECTION RECOMMANDATIONS -->
+    <section id="recommendations">
+      <div class="section-header" data-reveal>
+        <span class="section-tag">&lt;peer_reviews&gt;</span>
+        <h2>Recommandations</h2>
+        <div class="neon-divider"></div>
+      </div>
+
+      <div class="rec-carousel" data-reveal>
+        <button class="rec-arrow rec-prev" onclick="changeSlide(-1)" aria-label="Avis précédent">&#10094;</button>
+        <div class="rec-track">
+          <div class="rec-slide active">
+            <blockquote>
+              <p>&laquo; Chrys fait preuve d&apos;une rigueur exemplaire et d&apos;une formidable capacité d&apos;apprentissage en développement web. Un atout majeur pour n&apos;importe quelle équipe technique ! &raquo;</p>
+              <cite>— Directeur Technique — Projet Web</cite>
+            </blockquote>
+          </div>
           <div class="rec-slide">
-            <blockquote class="space-y-6 max-w-3xl">
-              <p class="text-xl sm:text-2xl font-medium text-zinc-100 leading-relaxed">
-                &laquo; Chrys fait preuve d&apos;une rigueur exemplaire et d&apos;une formidable capacité d&apos;apprentissage en développement web. Un atout majeur pour n&apos;importe quelle équipe technique ! &raquo;
-              </p>
-              <footer class="text-sm font-mono text-gold-400">— Directeur Technique · Projet Web</footer>
+            <blockquote>
+              <p>&laquo; Son autonomie sur les technologies PHP et MySQL et sa maîtrise de l&apos;intégration front-end en font un développeur complet, pragmatique et ultra-efficace. &raquo;</p>
+              <cite>— Lead Developer</cite>
             </blockquote>
           </div>
-
-          <div class="rec-slide hidden">
-            <blockquote class="space-y-6 max-w-3xl">
-              <p class="text-xl sm:text-2xl font-medium text-zinc-100 leading-relaxed">
-                &laquo; Son autonomie sur les technologies PHP et MySQL et sa maîtrise de l&apos;intégration front-end en font un développeur complet, pragmatique et efficace. &raquo;
-              </p>
-              <footer class="text-sm font-mono text-gold-400">— Lead Developer</footer>
-            </blockquote>
-          </div>
-
-          <div class="flex items-center gap-2 mt-8">
-            <button type="button" class="rec-dot h-2 w-8 rounded-full bg-gold-500 transition-all duration-200" aria-label="Avis 1"></button>
-            <button type="button" class="rec-dot h-2 w-2 rounded-full bg-zinc-700 transition-all duration-200" aria-label="Avis 2"></button>
-          </div>
         </div>
+        <button class="rec-arrow rec-next" onclick="changeSlide(1)" aria-label="Avis suivant">&#10095;</button>
+      </div>
 
-        <!-- CTA monumental -->
-        <div data-reveal class="spotlight-card mt-14 rounded-3xl bg-gradient-to-br from-zinc-900 to-zinc-950 border border-gold-500/25 p-8 sm:p-14">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div class="space-y-3 max-w-xl">
-              <p class="text-xs font-mono uppercase tracking-widest text-gold-400">Prêt à collaborer</p>
-              <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-                Construisons votre prochain produit web.
-              </h2>
-              <p class="text-sm sm:text-base text-zinc-400">
-                Disponible en Côte d&apos;Ivoire et à distance pour des projets Full-Stack, missions PHP/Laravel ou interfaces React.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-3 shrink-0">
-              <a href="mailto:sannetia2003@example.com" class="px-6 py-3.5 rounded-xl bg-gold-500 text-zinc-950 text-sm font-bold hover:bg-gold-400 transition-colors">
-                Envoyer un email
-              </a>
-              <button type="button" data-copy-email="sannetia2003@example.com" class="px-5 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm font-semibold hover:border-gold-500/60 transition-colors">
-                <span data-copy-label>Copier l&apos;email</span>
-              </button>
-              <a href="https://Wa.me/+22597965200/" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm font-semibold hover:border-gold-500/60 transition-colors">
-                WhatsApp ↗
-              </a>
-            </div>
-          </div>
-        </div>
+      <div class="rec-dots">
+        <button class="rec-dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+        <button class="rec-dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+      </div>
+
+      <div class="section-footer">
+        <span class="section-tag">&lt;/peer_reviews&gt;</span>
       </div>
     </section>
 
   </main>
 
   <!-- FOOTER -->
-  <footer class="bg-zinc-950 border-t border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-sm text-zinc-500">
-        &copy; 2026 <span class="font-semibold text-zinc-200">Chrys Sanne-Tia</span>. Tous droits réservés.
+  <footer id="footer">
+    <div class="footer-inner page-container">
+      <p class="footer-tagline">&lt;/&gt; CONÇU &amp; DÉVELOPPÉ PAR CHRYS SANNE-TIA</p>
+
+      <div class="social-links">
+        <a href="https://github.com/CHRYSOVR" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub" aria-label="GitHub">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.02c-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <a href="mailto:sannetia2003@example.com" class="social-link" title="Email direct" aria-label="Email">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/aim%C3%A9-chrys-fabrice-s-b7249a1a9/" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn" aria-label="LinkedIn">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.07V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21h-4V9z"/></svg>
+        </a>
+        <a href="https://Wa.me/+22597965200/" target="_blank" rel="noopener noreferrer" class="social-link" title="WhatsApp" aria-label="WhatsApp">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12a9 9 0 01-13.28 7.91L3 21l1.29-4.37A9 9 0 1121 12z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/chrysover30/" target="_blank" rel="noopener noreferrer" class="social-link" title="Facebook" aria-label="Facebook">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13V9.5c0-.28.22-.5.5-.5z"/></svg>
+        </a>
+      </div>
+
+      <p class="footer-meta">
+        Architecture Web Full-Stack · <strong>PHP 8+</strong> · <strong>Laravel</strong> · <strong>React</strong> · <strong>MySQL</strong>
       </p>
 
-      <div class="flex flex-wrap items-center gap-5 text-sm font-medium text-zinc-400">
-        <a href="https://github.com/CHRYSOVR" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">GitHub</a>
-        <a href="https://www.linkedin.com/in/aim%C3%A9-chrys-fabrice-s-b7249a1a9/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">LinkedIn</a>
-        <a href="https://Wa.me/+22597965200/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">WhatsApp</a>
-        <a href="https://www.facebook.com/chrysover30/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Facebook</a>
-        <a href="mailto:sannetia2003@example.com" class="hover:text-gold-400 transition-colors">Email</a>
-      </div>
+      <p class="footer-copy">
+        &copy; 2026 — Chrys Sanne-Tia. Tous droits réservés.
+      </p>
     </div>
   </footer>
 
-  <!-- MODAL D'APERÇU RAPIDE PROJET -->
-  <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 bg-zinc-950/75 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
-    <div class="modal-dialog w-full max-w-lg rounded-3xl bg-zinc-900 border border-white/15 shadow-2xl p-6 sm:p-8 text-white">
-      <div class="flex items-start justify-between gap-4 mb-4">
-        <div>
-          <span id="modal-project-num" class="block text-[11px] font-mono text-gold-400 mb-1"></span>
-          <h3 id="modal-project-title" class="font-display text-2xl font-bold text-white"></h3>
-          <span id="modal-project-tech" class="inline-block text-xs font-mono text-gold-300 bg-gold-500/15 border border-gold-500/30 px-2.5 py-1 rounded-lg mt-2"></span>
-        </div>
-        <button id="modal-close-btn" type="button" aria-label="Fermer l'aperçu" class="w-9 h-9 rounded-xl border border-white/15 text-zinc-400 inline-flex items-center justify-center hover:text-white hover:border-white/30 transition-colors">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+  <!-- BOUTON FLOTTANT & RETOUR EN HAUT -->
+  <div class="floating-actions">
+    <button class="floating-btn" onclick="openTerminal()" title="Ouvrir le terminal (Ctrl+K)" aria-label="Ouvrir le terminal">
+      &gt;_
+    </button>
+    <button id="backToTopBtn" class="floating-btn back-to-top" title="Retour vers le haut" aria-label="Retour vers le haut">
+      &#8679;
+    </button>
+  </div>
+
+  <!-- MODAL DU TERMINAL CYBER CLI -->
+  <div id="terminal-modal" onclick="if(event.target === this) closeTerminal()">
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <span class="terminal-title">TERMINAL // CHRYS_SANNE_TIA_SHELL [v2.0]</span>
+        <button class="terminal-close" onclick="closeTerminal()" aria-label="Fermer le terminal">&times;</button>
       </div>
-
-      <p id="modal-project-desc" class="text-sm text-zinc-300 leading-relaxed mb-5"></p>
-
-      <div class="rounded-2xl bg-zinc-950/80 border border-white/10 p-4 mb-6">
-        <p class="text-xs font-mono uppercase tracking-wider text-gold-400 mb-3">Architecture &amp; Points clés</p>
-        <ul id="modal-project-points" class="space-y-2"></ul>
+      <div class="terminal-body" id="terminal-output">
+        <div>Bienvenue dans le shell interactif de <strong>Chrys Sanne-Tia</strong>.</div>
+        <div style="color:var(--text-muted); margin-bottom: 10px;">Tapez <span style="color:var(--cyan);">'help'</span> pour voir les commandes disponibles.</div>
       </div>
-
-      <div class="flex items-center justify-end">
-        <a id="modal-project-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-500 text-zinc-950 text-sm font-bold hover:bg-gold-400 transition-colors">
-          <span>Ouvrir le dépôt GitHub</span>
-          <span aria-hidden="true">↗</span>
-        </a>
+      <div class="terminal-prompt-line">
+        <span class="terminal-prompt-symbol">guest@chrys-terminal:~$</span>
+        <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false" placeholder="Tapez une commande (help, about, skills, projects, cv, contact)..." />
       </div>
     </div>
   </div>
 
-  <!-- PALETTE DE NAVIGATION RAPIDE (Ctrl+K) -->
-  <div id="command-modal" class="modal-backdrop fixed inset-0 z-50 bg-zinc-950/75 backdrop-blur-md flex items-start justify-center pt-20 sm:pt-28 p-4" role="dialog" aria-modal="true" aria-label="Navigation rapide">
-    <div class="modal-dialog w-full max-w-lg rounded-3xl bg-zinc-900 border border-white/15 shadow-2xl overflow-hidden text-white">
-      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
-        <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
-        </svg>
-        <input id="command-search" type="text" placeholder="Rechercher une section, un lien ou une action..." class="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none" autocomplete="off" />
-        <button id="command-close-btn" type="button" class="text-[11px] font-mono px-2 py-1 rounded bg-white/10 text-zinc-400 hover:text-white">ESC</button>
-      </div>
-
-      <div class="p-2 max-h-80 overflow-y-auto space-y-1">
-        <a href="#hero" data-cmd-item data-cmd-label="accueil hero profil" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-white/5 hover:text-gold-400 transition-colors">
-          <span>Aller à l&apos;accueil</span><span class="text-xs font-mono text-zinc-500">#hero</span>
-        </a>
-        <a href="#skills" data-cmd-item data-cmd-label="compétences stack php laravel react mysql" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-white/5 hover:text-gold-400 transition-colors">
-          <span>Voir les compétences</span><span class="text-xs font-mono text-zinc-500">#skills</span>
-        </a>
-        <a href="#experience" data-cmd-item data-cmd-label="expérience parcours tenet corp google hackathon" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-white/5 hover:text-gold-400 transition-colors">
-          <span>Parcours professionnel</span><span class="text-xs font-mono text-zinc-500">#experience</span>
-        </a>
-        <a href="#education" data-cmd-item data-cmd-label="éducation formation diplôme licence bts" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-white/5 hover:text-gold-400 transition-colors">
-          <span>Formation &amp; Diplômes</span><span class="text-xs font-mono text-zinc-500">#education</span>
-        </a>
-        <a href="#projects" data-cmd-item data-cmd-label="projets réalisations github" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-white/5 hover:text-gold-400 transition-colors">
-          <span>Explorer les projets</span><span class="text-xs font-mono text-zinc-500">#projects</span>
-        </a>
-        <a href="Docs/Cv New ST 2026 .pdf" target="_blank" data-cmd-item data-cmd-label="télécharger cv pdf" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-gold-400 hover:bg-white/5 transition-colors">
-          <span>Télécharger le CV (PDF)</span><span class="text-xs font-mono text-zinc-500">PDF ↗</span>
-        </a>
-        <button type="button" data-copy-email="sannetia2003@example.com" data-cmd-item data-cmd-label="copier email contact mail" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-white/5 hover:text-gold-400 transition-colors text-left">
-          <span>Copier l&apos;adresse email</span><span class="text-xs font-mono text-zinc-500">CLIPBOARD</span>
-        </button>
-        <p id="command-empty" class="hidden px-3.5 py-4 text-center text-xs text-zinc-500">Aucun résultat.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST COPIE EMAIL -->
-  <div id="copy-toast" class="fixed bottom-6 left-1/2 z-50 px-4 py-2.5 rounded-xl bg-zinc-900 border border-gold-500/40 text-white text-xs font-medium shadow-xl flex items-center gap-2">
-    <span class="w-2 h-2 rounded-full bg-gold-500"></span>
-    <span>Adresse email copiée dans le presse-papiers</span>
-  </div>
-
-  <!-- BOUTON RETOUR EN HAUT -->
-  <button
-    id="backToTopBtn"
-    type="button"
-    aria-label="Retour en haut"
-    class="fixed bottom-6 right-6 z-30 w-11 h-11 rounded-full bg-gold-500 text-zinc-950 shadow-lg inline-flex items-center justify-center hover:bg-gold-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
-  >
-    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-    </svg>
-  </button>
-
-  <script src="js/portfolio.js"></script>
+  <!-- Scripts JavaScript -->
+  <script src="js/futuristic.js"></script>
 </body>
 </html>
